@@ -1,0 +1,45 @@
+/* Time on one side of the Dynamic Island, icons on the other. */
+.bar {
+  display: grid;
+  grid-template-columns: 1fr var(--size-island-width) 1fr;
+  height: var(--size-safe-top);
+  padding-top: var(--size-island-top);
+  color: var(--color-text);
+  font: var(--text-body-strong);
+}
+
+.time,
+.icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-island-height);
+}
+
+.icons {
+  grid-column: 3;
+  gap: var(--space-1);
+}
+
+.icons svg {
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+}
+
+/* One bar, with the missing bars faded behind it. */
+.weak {
+  display: grid;
+}
+
+.weak svg {
+  grid-area: 1 / 1;
+}
+
+.missing {
+  color: var(--color-line-strong);
+}
+
+/* The icon set only has an upright battery. */
+.battery {
+  transform: rotate(90deg);
+}

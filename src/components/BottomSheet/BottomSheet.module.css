@@ -1,0 +1,179 @@
+.layer {
+  position: absolute;
+  z-index: var(--layer-overlay);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Outside a PhoneFrame the sheet covers the whole window. */
+.standalone {
+  position: fixed;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-scrim);
+  animation: fade-in var(--motion-slow) var(--ease-standard) both;
+}
+
+.sheet {
+  position: relative;
+  max-height: var(--size-sheet-max);
+  overflow-y: auto;
+  scrollbar-width: none;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  animation: slide-up var(--motion-slow) var(--ease-standard) both;
+}
+
+.layer[data-closing='true'] .scrim {
+  animation: fade-out var(--motion-medium) var(--ease-exit) both;
+}
+
+.layer[data-closing='true'] .sheet {
+  animation: slide-down var(--motion-medium) var(--ease-exit) both;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: var(--space-2) var(--space-4) calc(var(--size-safe-bottom) + var(--space-2));
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.handle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: var(--size-tap);
+  padding: var(--space-0) var(--space-2);
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  cursor: pointer;
+}
+
+.handle span {
+  width: var(--size-handle-width);
+  height: var(--size-handle-height);
+  border-radius: var(--radius-full);
+  background: var(--color-line-strong);
+}
+
+.handle:active span,
+.handle[data-state='pressed'] span {
+  background: var(--color-text-muted);
+}
+
+.handle:focus-visible,
+.handle[data-state='focus'] {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+.halo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-halo-lg);
+  height: var(--size-halo-lg);
+  margin-top: var(--space-1);
+  border-radius: var(--radius-full);
+}
+
+.halo svg {
+  width: var(--size-icon-xl);
+  height: var(--size-icon-xl);
+}
+
+.success {
+  background: var(--color-success-bg);
+  color: var(--color-success-icon);
+}
+
+.warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-icon);
+}
+
+.error {
+  background: var(--color-error-bg);
+  color: var(--color-error-icon);
+}
+
+.title {
+  margin-top: var(--space-6);
+  padding-inline: var(--space-4);
+  font: var(--text-title);
+  text-wrap: balance;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.extra {
+  width: 100%;
+  margin-top: var(--space-5);
+}
+
+.body {
+  margin-top: var(--space-3);
+  padding-inline: var(--space-4);
+  color: var(--color-text-muted);
+  font: var(--text-body);
+  text-wrap: pretty;
+}
+
+.extra + .body {
+  margin-top: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  margin-top: var(--space-8);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes slide-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* With reduced motion the sheet appears in place instead of sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation-name: fade-in;
+  }
+
+  .layer[data-closing='true'] .sheet {
+    animation-name: fade-out;
+  }
+}

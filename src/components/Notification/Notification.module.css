@@ -1,0 +1,86 @@
+.notification {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4) var(--space-3);
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard);
+  animation: slide-down var(--motion-slow) var(--ease-standard);
+}
+
+.halo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-halo-md);
+  height: var(--size-halo-md);
+  border-radius: var(--radius-full);
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.halo svg {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The time moves under the title when there is no room beside it. */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-2);
+}
+
+.title {
+  font: var(--text-body-strong);
+}
+
+.body {
+  font: var(--text-small);
+}
+
+.time {
+  color: var(--color-text-muted);
+  font: var(--text-small);
+}
+
+.notification:active,
+.notification[data-state='pressed'] {
+  background: var(--color-surface-pressed);
+}
+
+.notification:focus-visible,
+.notification[data-state='focus'] {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+/* With reduced motion it appears in place instead of sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .notification {
+    animation-name: none;
+  }
+}

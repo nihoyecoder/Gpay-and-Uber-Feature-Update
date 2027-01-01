@@ -1,0 +1,15 @@
+.card {
+  width: 100%;
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.section {
+  padding: var(--space-4);
+  border-top: var(--border-thin) solid var(--color-line);
+}
+
+.details {
+  border-top: var(--border-thin) solid var(--color-line);
+}

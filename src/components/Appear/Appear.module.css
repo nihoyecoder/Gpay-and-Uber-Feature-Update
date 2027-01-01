@@ -1,0 +1,29 @@
+/* Grows one grid row from nothing to full height. */
+.unfold {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  animation: unfold var(--motion-medium) var(--ease-standard);
+}
+
+.fade {
+  min-height: 0;
+  animation: fade-in var(--motion-medium) var(--ease-standard);
+}
+
+@keyframes unfold {
+  from {
+    grid-template-rows: 0fr;
+    overflow: clip;
+  }
+
+  to {
+    overflow: clip;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

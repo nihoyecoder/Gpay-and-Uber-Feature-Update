@@ -1,0 +1,74 @@
+.heading {
+  font: var(--text-body);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: calc(var(--size-tap) + var(--space-2));
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--color-text);
+  font: var(--text-body);
+  text-align: start;
+}
+
+button.row {
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.chevron {
+  flex: none;
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  color: var(--color-text-muted);
+  transition: transform var(--motion-medium) var(--ease-standard);
+}
+
+.row[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+button.row:active,
+.row[data-state='pressed'] {
+  background: var(--color-surface-pressed);
+}
+
+.row:focus-visible,
+.row[data-state='focus'] {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+/* Opens and closes by growing one grid row from 0 to full height. */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--motion-medium) var(--ease-standard),
+    visibility var(--motion-medium);
+}
+
+[data-open='true'] > .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.content {
+  min-height: 0;
+  overflow: hidden;
+}

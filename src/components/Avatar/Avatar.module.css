@@ -1,0 +1,53 @@
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  border-radius: var(--radius-full);
+  color: var(--color-text-on-action);
+  user-select: none;
+}
+
+.xs {
+  width: var(--size-avatar-xs);
+  height: var(--size-avatar-xs);
+  font: var(--text-label);
+}
+
+.sm {
+  width: var(--size-avatar-sm);
+  height: var(--size-avatar-sm);
+  font: var(--text-label);
+}
+
+.md {
+  width: var(--size-avatar-md);
+  height: var(--size-avatar-md);
+  font: var(--text-initial-md);
+}
+
+.lg {
+  width: var(--size-avatar-lg);
+  height: var(--size-avatar-lg);
+  font: var(--text-initial-lg);
+}
+
+.violet {
+  background: var(--color-avatar-violet);
+}
+
+.red {
+  background: var(--color-avatar-red);
+}
+
+.green {
+  background: var(--color-avatar-green);
+}
+
+.indigo {
+  background: var(--color-avatar-indigo);
+}
+
+.neutral {
+  background: var(--color-action-soft);
+  color: var(--color-action-strong);
+}

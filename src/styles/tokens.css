@@ -1,0 +1,185 @@
+/*
+  Design tokens.
+  Every colour, size and duration used by a component comes from this file.
+  Sources and "measured / estimated" notes live in DESIGN_SYSTEM.md.
+*/
+
+:root {
+  /* ---------- Colour: text ---------- */
+  --color-text: #0b0d10;
+  --color-text-muted: #505458;
+  --color-text-placeholder: #676c71; /* sampled #b9bbbc, darkened for contrast */
+  --color-text-on-action: #ffffff;
+  --color-text-on-inverse: #ffffff;
+
+  /* ---------- Colour: surfaces ---------- */
+  --color-surface: #ffffff;
+  --color-surface-tint: #f2f8fe;
+  --color-surface-pressed: #e1e3e6;
+  --color-surface-disabled: #e1e3e6;
+  --color-surface-inverse: #080a0e;
+  --color-surface-inverse-pressed: #505458;
+  --color-scrim: rgb(0 0 0 / 50%);
+
+  /* ---------- Colour: lines ---------- */
+  --color-line: #e1e3e6;
+  --color-line-strong: #c6c9cd;
+
+  /* ---------- Colour: action ---------- */
+  --color-action: #1973e8;
+  --color-action-pressed: #115dc4;
+  --color-action-soft: #d2e2fc;
+  --color-action-soft-pressed: #b4cdf7;
+  --color-action-strong: #18488a;
+  --color-focus: #18488a;
+
+  /* ---------- Colour: success, warning, error ---------- */
+  --color-success-bg: #e8f3ea;
+  --color-success-border: #d4ead7;
+  --color-success-text: #1f7a38; /* sampled #4a9c60, darkened for contrast */
+  --color-success-icon: #2e8946;
+
+  --color-warning-bg: #fff6d8;
+  --color-warning-border: #ffefbc;
+  --color-warning-text: #86610c;
+  --color-warning-icon: #cc9e07;
+  --color-warning-accent: #fdc80f;
+
+  --color-error-bg: #fdf0ec;
+  --color-error-border: #f8d5c3;
+  --color-error-text: #c5361f; /* sampled #f07e6f, darkened for contrast */
+  --color-error-icon: #ee5e4e;
+
+  /* Cards fade from the status colour to the plain surface. */
+  --fill-success: radial-gradient(120% 160% at 65% 0%, var(--color-success-bg) 30%, var(--color-surface) 100%);
+  --fill-warning: radial-gradient(120% 160% at 65% 0%, var(--color-warning-bg) 30%, var(--color-surface) 100%);
+  --fill-error: radial-gradient(80% 160% at 55% 0%, var(--color-error-bg) 30%, var(--color-surface) 100%);
+  --fill-alert: linear-gradient(100deg, var(--color-surface) 10%, color-mix(in srgb, var(--color-warning-bg) 50%, var(--color-surface)) 75%, var(--color-warning-border) 100%);
+
+  /* ---------- Colour: avatars (white initials pass on all four) ---------- */
+  --color-avatar-violet: #ab46bc;
+  --color-avatar-red: #c14243;
+  --color-avatar-green: #194d33;
+  --color-avatar-indigo: #5474bc;
+
+  /* ---------- Colour: the phone and the page around it ---------- */
+  --color-device: #000000; /* glass edge and Dynamic Island */
+  --color-device-band: #1f2023; /* metal band around the glass */
+  --color-device-band-light: #6a6c71; /* where the band catches light */
+  --color-page: #edf0f4;
+
+  /* ---------- Type ---------- */
+  --font-family: 'Roboto', system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  /* font shorthand: weight size/line-height family. Nothing is smaller than 14. */
+  --text-amount: var(--weight-regular) 3.375rem / 3.75rem var(--font-family); /* 54/60 */
+  --text-currency: var(--weight-regular) 2rem / 2.5rem var(--font-family); /* 32/40 */
+  --text-title: var(--weight-medium) 1.75rem / 2.25rem var(--font-family); /* 28/36 */
+  --text-heading: var(--weight-regular) 1.25rem / 1.75rem var(--font-family); /* 20/28 */
+  --text-heading-strong: var(--weight-medium) 1.25rem / 1.75rem var(--font-family); /* 20/28 */
+  --text-body-strong: var(--weight-medium) 1rem / 1.5rem var(--font-family); /* 16/24 */
+  --text-body: var(--weight-regular) 1rem / 1.5rem var(--font-family); /* 16/24 */
+  --text-label: var(--weight-medium) 0.875rem / 1.25rem var(--font-family); /* 14/20 */
+  --text-small: var(--weight-regular) 0.875rem / 1.25rem var(--font-family); /* 14/20 */
+  --text-initial-md: var(--weight-regular) 1.75rem / 1 var(--font-family); /* 28, people avatars */
+  --text-initial-lg: var(--weight-regular) 2.25rem / 1 var(--font-family); /* 36, receipt avatar */
+
+  --tracking-normal: 0;
+  --tracking-caps: 0.06em;
+
+  /* ---------- Spacing: 4 px grid ---------- */
+  --space-0: 0;
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.25rem; /* 20 */
+  --space-6: 1.5rem; /* 24 */
+  --space-7: 1.75rem; /* 28 */
+  --space-8: 2rem; /* 32 */
+  --space-10: 2.5rem; /* 40 */
+  --space-12: 3rem; /* 48 */
+
+  /* ---------- Corners ---------- */
+  --radius-md: 0.75rem; /* 12, message cards */
+  --radius-lg: 1rem; /* 16, bank card, tiles, banner */
+  --radius-sheet: 2.5rem; /* 40, bottom sheet */
+  --radius-screen: 62px; /* inside of the phone */
+  --radius-device: 78px; /* outside of the phone */
+  --radius-full: 999px;
+
+  /* ---------- Lines and focus ---------- */
+  --border-thin: 1px;
+  --border-stripe: 6px;
+  --focus-width: 3px;
+  --focus-offset: 2px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-raised: 0 1px 3px rgb(8 10 14 / 22%);
+  --shadow-card: 0 4px 16px rgb(8 10 14 / 16%);
+  --shadow-device: 0 16px 48px rgb(8 10 14 / 16%);
+
+  /* ---------- Component sizes ---------- */
+  --size-tap: 3rem; /* 48, smallest tap area */
+  --size-control: 3rem; /* 48, buttons and search */
+  --size-pill: 2rem; /* 32, small dark pill, drawn inside a 48 tap area */
+  --size-icon-sm: 1rem; /* 16 */
+  --size-icon-inline: 1.125rem; /* 18, next to a line of text */
+  --size-icon-md: 1.25rem; /* 20 */
+  --size-icon-lg: 1.5rem; /* 24 */
+  --size-icon-xl: 2.75rem; /* 44, mark in the sheet */
+  --size-avatar-xs: 1.5rem; /* 24, bank card */
+  --size-avatar-sm: 2rem; /* 32, profile */
+  --size-avatar-md: 3.25rem; /* 52, people */
+  --size-avatar-lg: 4.5rem; /* 72, receipt */
+  --size-halo-sm: 1.75rem; /* 28, banner icon */
+  --size-halo-md: 2.5rem; /* 40, shortcut icon */
+  --size-halo-lg: 5rem; /* 80, sheet icon */
+  --size-tile: 3.75rem; /* 60 */
+  --size-tile-column: 5.25rem; /* 84, tile plus its label */
+  --size-shortcut: 8.5rem; /* 136 */
+  --size-shortcut-height: 3.75rem; /* 60 */
+  --size-dot: 0.75rem; /* 12 */
+  --size-handle-width: 5.25rem; /* 84 */
+  --size-handle-height: 0.25rem; /* 4 */
+  --size-rule: 13.75rem; /* 220, short line in the receipt header */
+  --size-sheet-max: 90%;
+
+  /* ---------- Phone: iPhone 18 Pro, in points. Sources are in DESIGN_SYSTEM.md ---------- */
+  --size-screen-width: 402px;
+  --size-screen-height: 874px;
+  --size-bezel: 16px;
+  --size-safe-top: 62px; /* status bar and Dynamic Island */
+  --size-safe-bottom: 34px; /* home indicator */
+  --size-island-width: 94.67px;
+  --size-island-height: 36.67px;
+  --size-island-top: 14px;
+  --size-indicator-width: 144px;
+  --size-indicator-height: 5px;
+
+  /* ---------- Motion ---------- */
+  --motion-fast: 200ms; /* pressed colours, closing */
+  --motion-medium: 250ms; /* new content, folding rows */
+  --motion-slow: 300ms; /* sheet and notification sliding in */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  /* ---------- Inactive items: the picture fades, the words stay readable ---------- */
+  --opacity-inactive: 45%;
+
+  /* ---------- Layers ---------- */
+  --layer-overlay: 10;
+  --layer-tag: 20;
+  --layer-device: 30;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    /* 1 ms, not 0, so "animation finished" events still fire. */
+    --motion-fast: 1ms;
+    --motion-medium: 1ms;
+    --motion-slow: 1ms;
+  }
+}

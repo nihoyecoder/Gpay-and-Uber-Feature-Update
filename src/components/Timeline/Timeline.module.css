@@ -1,0 +1,101 @@
+.timeline {
+  list-style: none;
+}
+
+/* A step that is new to the list fades in. The others stay still. */
+.step {
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+  padding-bottom: var(--space-6);
+  animation: fade-in var(--motion-medium) var(--ease-standard);
+}
+
+.step:last-child {
+  padding-bottom: var(--space-0);
+}
+
+/* The line from this marker down to the next one. */
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-6) / 2);
+  bottom: calc(var(--space-6) / -2);
+  inset-inline-start: calc((var(--size-icon-md) - var(--border-thin)) / 2);
+  width: var(--border-thin);
+  background: var(--color-line-strong);
+}
+
+.marker {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-icon-md);
+  height: var(--space-6);
+}
+
+.dot {
+  width: var(--size-dot);
+  height: var(--size-dot);
+  border-radius: var(--radius-full);
+}
+
+.icon {
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.title {
+  position: relative;
+  font: var(--text-body);
+}
+
+.meta {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font: var(--text-small);
+}
+
+.done .dot {
+  background: var(--color-action-pressed);
+}
+
+.upcoming .dot {
+  background: var(--color-line-strong);
+}
+
+.current .icon {
+  color: var(--color-success-icon);
+}
+
+.current .title {
+  color: var(--color-success-text);
+}
+
+.waiting .icon,
+.waiting .title {
+  color: var(--color-warning-text);
+}
+
+.failed .icon {
+  color: var(--color-error-icon);
+}
+
+.failed .title {
+  color: var(--color-error-text);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

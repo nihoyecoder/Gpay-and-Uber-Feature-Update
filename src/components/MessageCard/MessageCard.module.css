@@ -1,0 +1,72 @@
+.card {
+  position: relative;
+  width: 100%;
+  padding: var(--space-4);
+  border: var(--border-thin) solid;
+  border-radius: var(--radius-md);
+}
+
+.title {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  font: var(--text-label);
+}
+
+.icon {
+  flex: none;
+  width: var(--size-icon-inline);
+  height: var(--size-icon-inline);
+  margin-block: calc((var(--space-5) - var(--size-icon-inline)) / 2);
+}
+
+.body {
+  margin-top: var(--space-2);
+  color: var(--color-text);
+  font: var(--text-small);
+}
+
+/* Keeps the text clear of the close button. */
+.dismissible .title,
+.dismissible .body {
+  padding-inline-end: var(--space-8);
+}
+
+/* A 48 px tap area that sits flush in the corner. */
+.close {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}
+
+.card .close {
+  color: var(--color-error-text);
+}
+
+.success {
+  border-color: var(--color-success-border);
+  background: var(--fill-success);
+}
+
+.success .title {
+  color: var(--color-success-text);
+}
+
+.warning {
+  border-color: var(--color-warning-border);
+  background: var(--fill-warning);
+}
+
+.warning .title,
+.warning .close {
+  color: var(--color-warning-text);
+}
+
+.error {
+  border-color: var(--color-error-border);
+  background: var(--fill-error);
+}
+
+.error .title {
+  color: var(--color-text);
+}

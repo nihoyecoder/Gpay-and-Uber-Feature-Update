@@ -1,0 +1,11 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--size-tap);
+  padding-inline: var(--space-1);
+}
+
+.actions {
+  display: flex;
+}

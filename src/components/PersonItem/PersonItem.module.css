@@ -1,0 +1,67 @@
+.person {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: var(--size-tile-column);
+  padding: var(--space-0);
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  font: var(--text-small);
+  text-align: center;
+  cursor: pointer;
+}
+
+.circle {
+  position: relative;
+  display: grid;
+  border-radius: var(--radius-full);
+}
+
+.more {
+  display: grid;
+  place-items: center;
+  width: var(--size-avatar-md);
+  height: var(--size-avatar-md);
+  border: var(--border-thin) solid var(--color-line-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-action-strong);
+}
+
+.more svg {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+}
+
+.name {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* Pressed: a soft ring, so it works on every avatar colour. */
+.person:active:enabled .circle,
+.person[data-state='pressed'] .circle {
+  box-shadow: 0 0 0 var(--space-1) var(--color-surface-pressed);
+}
+
+.person:focus-visible {
+  outline: none;
+}
+
+.person:focus-visible .circle,
+.person[data-state='focus'] .circle {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.person:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.person:disabled .circle {
+  opacity: var(--opacity-inactive);
+}

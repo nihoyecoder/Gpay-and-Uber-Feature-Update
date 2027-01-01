@@ -1,0 +1,87 @@
+/* Spacing between the components on the app screens. */
+
+/* ---------- Scan and payment ---------- */
+
+.block {
+  padding-top: var(--space-5);
+}
+
+.note {
+  padding: var(--space-3) var(--space-4) var(--space-0);
+  font: var(--text-small);
+  text-wrap: balance;
+}
+
+/* Without a message above it, the note belongs to the centred header. */
+.alone {
+  text-align: center;
+}
+
+/* The same frame as the bank card, for steps that belong to no bank yet. */
+.card {
+  padding: var(--space-4);
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-lg);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* A real phone held sideways: side by side, so the message stays in view. */
+@media (max-height: 480px) and (pointer: coarse) {
+  .buttons {
+    flex-direction: row;
+  }
+}
+
+/* ---------- Home ---------- */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.banner {
+  padding-top: var(--space-6);
+}
+
+/* Four equal columns across the whole screen, for both tiles and people. */
+.tiles,
+.people {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  margin-inline: calc(var(--space-4) * -1);
+}
+
+.tiles {
+  margin-top: var(--space-8);
+}
+
+.pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+}
+
+.heading {
+  margin-top: var(--space-8);
+  font: var(--text-heading);
+}
+
+.people {
+  row-gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+
+/* Slides over the search bar, just below the Concept demo tag. */
+.notification {
+  position: absolute;
+  z-index: var(--layer-overlay);
+  inset-inline: var(--space-2);
+}

@@ -1,0 +1,16 @@
+.divider {
+  height: var(--border-thin);
+  border: none;
+}
+
+.full {
+  width: 100%;
+  background: var(--color-line);
+}
+
+.short {
+  width: var(--size-rule);
+  max-width: 100%;
+  margin-inline: auto;
+  background: var(--color-line-strong);
+}

@@ -1,0 +1,106 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.group {
+  min-width: 0;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  border: none;
+}
+
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  padding: var(--space-0);
+  font: var(--text-label);
+}
+
+.reason {
+  color: var(--color-text-muted);
+  font: var(--text-small);
+}
+
+.answers {
+  overflow: hidden;
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.answer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-tap);
+  padding-inline: var(--space-4);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.answer + .answer {
+  border-top: var(--border-thin) solid var(--color-line);
+}
+
+/* Two short answers share a row, so the panel still fits a small laptop. */
+.sideBySide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(max-content, 1fr));
+}
+
+.sideBySide .answer {
+  padding-inline-end: var(--space-2);
+}
+
+.sideBySide .answer + .answer {
+  border-top: none;
+  border-left: var(--border-thin) solid var(--color-line);
+}
+
+.answer:has(input:checked) {
+  font: var(--text-body-strong);
+}
+
+.answer:active {
+  background: var(--color-surface-pressed);
+}
+
+.answer:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(var(--focus-width) * -1);
+  border-radius: var(--radius-lg);
+}
+
+.answer input {
+  flex: none;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  margin: var(--space-0);
+  outline: none;
+  accent-color: var(--color-action);
+  cursor: pointer;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+/* Keeps "Start again" on one line in a narrow panel. */
+.row > button {
+  padding-inline: var(--space-2);
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font: var(--text-small);
+  text-wrap: pretty;
+}

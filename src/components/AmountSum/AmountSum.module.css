@@ -1,0 +1,36 @@
+.sum {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+}
+
+.part {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  text-align: center;
+}
+
+.amount,
+.sign {
+  font: var(--text-heading);
+}
+
+.sign,
+.label {
+  color: var(--color-text-muted);
+}
+
+.total {
+  font: var(--text-heading-strong);
+}
+
+.label {
+  font: var(--text-small);
+  text-wrap: balance;
+}

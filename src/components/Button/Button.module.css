@@ -1,0 +1,111 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: var(--border-thin) solid transparent;
+  border-radius: var(--radius-full);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.button:focus-visible,
+.button[data-state='focus'] {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.icon {
+  flex: none;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+}
+
+/* Filled, outlined and text fill the width they are given. */
+.filled,
+.outlined,
+.text {
+  width: 100%;
+  min-height: var(--size-control);
+  padding: var(--space-2) var(--space-6);
+  font: var(--text-body-strong);
+}
+
+.filled {
+  background: var(--color-action);
+  color: var(--color-text-on-action);
+}
+
+.filled:active,
+.filled[data-state='pressed'] {
+  background: var(--color-action-pressed);
+}
+
+.outlined {
+  border-color: var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-action);
+}
+
+.outlined:active,
+.outlined[data-state='pressed'] {
+  background: var(--color-action-soft);
+  color: var(--color-action-strong);
+}
+
+.text {
+  background: transparent;
+  color: var(--color-action);
+}
+
+.text:active,
+.text[data-state='pressed'] {
+  background: var(--color-action-soft);
+  color: var(--color-action-strong);
+}
+
+.pill {
+  min-height: var(--size-pill);
+  padding: var(--space-1) var(--space-4);
+  background: var(--color-surface-inverse);
+  color: var(--color-text-on-inverse);
+  font: var(--text-label);
+}
+
+.pill .icon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+/* The pill is 32 px tall. This invisible layer grows the tap area to 48 px. */
+.pill::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  min-width: var(--size-tap);
+  height: var(--size-tap);
+  transform: translate(-50%, -50%);
+}
+
+.pill:active,
+.pill[data-state='pressed'] {
+  background: var(--color-surface-inverse-pressed);
+}
+
+/* "aria-disabled" looks the same, but keeps keyboard focus on the button. */
+.button:disabled,
+.button[aria-disabled='true'] {
+  border-color: transparent;
+  background: var(--color-surface-disabled);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.text:disabled,
+.text[aria-disabled='true'] {
+  background: transparent;
+}

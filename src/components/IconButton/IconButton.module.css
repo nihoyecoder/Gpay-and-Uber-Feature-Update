@@ -1,0 +1,41 @@
+.button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-tap);
+  height: var(--size-tap);
+  padding: var(--space-0);
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.large svg {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+}
+
+.small svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.button:active:enabled,
+.button[data-state='pressed'] {
+  background: var(--color-surface-pressed);
+}
+
+/* Drawn inside the circle, so nearby edges never cut it off. */
+.button:focus-visible,
+.button[data-state='focus'] {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+.button:disabled {
+  opacity: var(--opacity-inactive);
+  cursor: not-allowed;
+}
