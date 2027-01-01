@@ -170,7 +170,6 @@ from a developer who read it from Apple's own simulator.
 | ShortcutPill | `icon`, `label`, `value`, `valueTone` | Default, attention, pressed, focus, disabled |
 | PersonItem | `name`, `initials`, `tone`, `kind` person, more | Default, pressed, focus, disabled |
 | Notification | `icon`, `title`, `body`, `time` | Default, pressed, focus |
-| IconHeader | `icon`, `title`, `body`. For a screen with no payment yet | None |
 | ReceiptHeader | `title`, `subtitle`, `currency`, `amount`, `status`, `dateTime` | Before paying, neutral, success, warning, error |
 | MessageCard | `tone`, `title`, `body`, `dismiss` | Success, warning, error, close button states |
 | BankCard | `title`, `spokenTitle`, `initials`, `defaultOpen`, `details` | Open, closed, nothing to open, pressed, focus |
@@ -178,9 +177,9 @@ from a developer who read it from Apple's own simulator.
 | TimelineStep | `state`, `title`, `meta`, `stateLabel` | Done, current, waiting, upcoming, failed |
 | DetailRow | `label`, `value`, `spokenValue`. Goes inside `DetailList` | None |
 | AmountSum | `parts`, `total`, `spoken` | None |
-| PhoneFrame | `time`, `signal`, `tag`, `onTagClick`, `background` plain, tint | Frame hides on a real phone |
+| PhoneFrame | `time`, `tag`, `onTagClick`, `background` plain, tint | Frame hides on a real phone |
 | Screen | `top`, `footer`, `contentId`. The footer always stays in view | With and without buttons |
-| StatusBar | `time`, `signal` strong, weak | Strong, weak signal |
+| StatusBar | `time` | None |
 | TopBar | `back`, `actions`. Without `onClick` they are inactive | From IconButton |
 | BottomSheet | `open`, `onClose`, `title`, `extra`, `body`, `tone`, `closeLabel` | Open, closed, handle states |
 
@@ -207,11 +206,6 @@ only, so the controls outside still work.
   Island. On a real phone it is a button that opens the demo controls.
 - **Real phones.** The frame, status bar and Dynamic Island hide, and the app fills
   the screen.
-- **Loading after the scan.** A blue icon circle the size of the sheet's, a title and
-  one line. After 3 seconds it says what is wrong.
-- **Two causes, two screens.** UPI is down: stay where you are. Weak internet: move
-  closer to the door. Same layout, different words.
-- **Weak signal.** One dark bar over faded bars, and no Wi-Fi icon.
 - **Waiting step and Sending label.** An amber clock and a grey dotted circle.
 - **Loan advert on the home screen.** Not built, because it was not in the list.
 

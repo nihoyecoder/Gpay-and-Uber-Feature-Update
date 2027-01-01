@@ -9,19 +9,6 @@
 export const bankAnswers = ['money-taken', 'reached-shop', 'never-left'] as const
 export type BankAnswer = (typeof bankAnswers)[number]
 
-/** Why the app can't find the shop after the scan. Picked outside the phone. */
-export const scanProblems = ['upi-down', 'weak-internet'] as const
-export type ScanProblem = (typeof scanProblems)[number]
-
-/** Both are picked outside the phone. */
-export interface Choices {
-  problem: ScanProblem
-  answer: BankAnswer
-}
-
-/** Scenes between the scan and the payment, while the app looks for the shop. */
-export type ScanScene = 'finding-shop' | 'scan-stuck' | 'weak-internet'
-
 /** Scenes that show one payment. */
 export type PaymentScene =
   | 'qr-scanned'
@@ -40,15 +27,9 @@ export type PaymentScene =
   | 'paid-second-try'
 
 /** Scenes that show the home screen. */
-export type HomeScene =
-  | 'home-waiting'
-  | 'notification'
-  | 'the-end'
-  | 'home-late'
-  | 'home-paid'
-  | 'home-cash'
+export type HomeScene = 'home-waiting' | 'notification' | 'the-end' | 'home-late' | 'home-paid'
 
-export type Scene = ScanScene | PaymentScene | HomeScene
+export type Scene = PaymentScene | HomeScene
 
 /** Everything that can happen inside the phone. */
 export type AppEvent =
@@ -65,7 +46,7 @@ export type AppEvent =
 
 interface SceneRules {
   /** Where each event leads. */
-  on: Partial<Record<AppEvent, Scene | ((choices: Choices) => Scene)>>
+  on: Partial<Record<AppEvent, Scene | ((answer: BankAnswer) => Scene)>>
   /** Moves on by itself after this many milliseconds. */
   waits?: number
   /** Only passing through, so "Back" skips it. */
@@ -74,20 +55,10 @@ interface SceneRules {
   before?: Scene
   /** The bank answers that can lead here. Left out: all of them. */
   answers?: readonly BankAnswer[]
-  /** The scan problem this scene explains. */
-  problem?: ScanProblem
 }
 
-/** Nobody waits longer than this without being told what is wrong. */
-const FINDING_THE_SHOP = 3000
 const SENDING = 2000
 const ASKING_THE_BANKS = 6000
-
-/** What the phone shows for each scan problem. */
-const explained: Record<ScanProblem, Scene> = {
-  'upi-down': 'scan-stuck',
-  'weak-internet': 'weak-internet',
-}
 
 /** Where each answer from the bank leads. */
 const outcomes: Record<BankAnswer, Scene> = {
@@ -100,25 +71,8 @@ const taken = ['money-taken'] as const
 const neverLeft = ['never-left'] as const
 
 const rules: Record<Scene, SceneRules> = {
-  /* ---------- Right after the scan ---------- */
-  'finding-shop': {
-    on: { 'wait-is-over': ({ problem }) => explained[problem] },
-    waits: FINDING_THE_SHOP,
-  },
-  'scan-stuck': {
-    on: { 'try-again': 'qr-scanned', 'pay-in-cash': 'home-cash' },
-    before: 'finding-shop',
-    problem: 'upi-down',
-  },
-  'weak-internet': {
-    on: { 'try-again': 'qr-scanned', 'pay-in-cash': 'home-cash' },
-    before: 'finding-shop',
-    problem: 'weak-internet',
-  },
-  'home-cash': { on: {}, before: 'scan-stuck' },
-
   /* ---------- Main flow ---------- */
-  'qr-scanned': { on: { pay: 'sending' }, before: 'scan-stuck' },
+  'qr-scanned': { on: { pay: 'sending' } },
   sending: {
     on: { 'wait-is-over': 'not-confirmed' },
     waits: SENDING,
@@ -126,7 +80,7 @@ const rules: Record<Scene, SceneRules> = {
     before: 'qr-scanned',
   },
   'not-confirmed': {
-    on: { 'wait-is-over': ({ answer }) => outcomes[answer] },
+    on: { 'wait-is-over': (answer) => outcomes[answer] },
     waits: ASKING_THE_BANKS,
     before: 'qr-scanned',
   },
@@ -190,8 +144,9 @@ const rules: Record<Scene, SceneRules> = {
 
 /* ---------- The machine ---------- */
 
-export interface FlowState extends Choices {
+export interface FlowState {
   scene: Scene
+  answer: BankAnswer
   /** Scenes to go back through, oldest first. */
   past: readonly Scene[]
 }
@@ -200,13 +155,12 @@ export type FlowAction =
   /** Something happened inside the phone. */
   | { type: 'app'; event: AppEvent }
   /** The controls outside the phone. */
-  | { type: 'choose-problem'; problem: ScanProblem }
   | { type: 'choose-answer'; answer: BankAnswer }
   | { type: 'skip-ahead'; to: 'notification' | 'refund-late' }
   | { type: 'back' }
   | { type: 'start-again' }
 
-export const firstScene: Scene = 'finding-shop'
+export const firstScene: Scene = 'qr-scanned'
 
 export function isScene(name: string | null): name is Scene {
   return name !== null && Object.hasOwn(rules, name)
@@ -216,7 +170,7 @@ export function isScene(name: string | null): name is Scene {
 export function openScene(scene: Scene): FlowState {
   const past: Scene[] = []
   for (let step = rules[scene].before; step; step = rules[step].before) past.unshift(step)
-  return { scene, ...choicesFor(scene, { problem: 'upi-down', answer: 'money-taken' }), past }
+  return { scene, answer: answerFor(scene, 'money-taken'), past }
 }
 
 export function flowReducer(state: FlowState, action: FlowAction): FlowState {
@@ -224,12 +178,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     case 'app': {
       const target = rules[state.scene].on[action.event]
       if (!target) return state
-      return go(state, typeof target === 'function' ? target(state) : target)
-    }
-    case 'choose-problem': {
-      const next = { ...state, problem: action.problem }
-      /* Only the scene that explains a problem changes. Elsewhere this sets the next scan. */
-      return rules[state.scene].problem ? go(next, explained[action.problem]) : next
+      return go(state, typeof target === 'function' ? target(state.answer) : target)
     }
     case 'choose-answer': {
       const next = { ...state, answer: action.answer }
@@ -241,21 +190,16 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     case 'back': {
       const scene = state.past.at(-1)
       if (!scene) return state
-      return { scene, ...choicesFor(scene, state), past: state.past.slice(0, -1) }
+      return { scene, answer: answerFor(scene, state.answer), past: state.past.slice(0, -1) }
     }
     case 'start-again':
-      return { ...state, scene: firstScene, past: [] }
+      return { scene: firstScene, answer: state.answer, past: [] }
   }
 }
 
-/** There is only something to wait for when the money was taken. Cash at once takes none. */
+/** There is only something to wait for when the money was taken. */
 export function canSkipAhead(state: FlowState): boolean {
-  return state.answer === 'money-taken' && state.scene !== 'home-cash'
-}
-
-/** The phone has a weak signal until she moves and the shop opens. */
-export function hasWeakSignal({ scene, problem }: FlowState): boolean {
-  return problem === 'weak-internet' && (scene === firstScene || scene === 'weak-internet')
+  return state.answer === 'money-taken'
 }
 
 export function waitOf(scene: Scene): number | undefined {
@@ -264,18 +208,15 @@ export function waitOf(scene: Scene): number | undefined {
 
 function go(state: FlowState, scene: Scene): FlowState {
   if (scene === state.scene) return state
-  const choices = choicesFor(scene, state)
+  const answer = answerFor(scene, state.answer)
   /* Returning to the scene we came from is the same as going back. */
-  if (state.past.at(-1) === scene) return { scene, ...choices, past: state.past.slice(0, -1) }
+  if (state.past.at(-1) === scene) return { scene, answer, past: state.past.slice(0, -1) }
   const past = rules[state.scene].passing ? state.past : [...state.past, state.scene]
-  return { scene, ...choices, past }
+  return { scene, answer, past }
 }
 
-/** Keeps the choices outside the phone in step with the scene. */
-function choicesFor(scene: Scene, { problem, answer }: Choices): Choices {
-  const { problem: explains, answers } = rules[scene]
-  return {
-    problem: explains ?? problem,
-    answer: !answers || answers.includes(answer) ? answer : answers[0],
-  }
+/** Keeps the bank's answer in step with the scene. */
+function answerFor(scene: Scene, answer: BankAnswer): BankAnswer {
+  const { answers } = rules[scene]
+  return !answers || answers.includes(answer) ? answer : answers[0]
 }

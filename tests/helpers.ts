@@ -2,10 +2,6 @@ import { expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 
 export const scenes = [
-  'finding-shop',
-  'scan-stuck',
-  'weak-internet',
-  'home-cash',
   'qr-scanned',
   'sending',
   'not-confirmed',

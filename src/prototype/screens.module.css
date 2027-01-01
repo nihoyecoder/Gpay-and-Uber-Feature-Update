@@ -1,6 +1,6 @@
-/* Spacing between the components on the app screens. */
+/* Spacing between the components on the two app screens. */
 
-/* ---------- Scan and payment ---------- */
+/* ---------- Payment ---------- */
 
 .block {
   padding-top: var(--space-5);
@@ -15,13 +15,6 @@
 /* Without a message above it, the note belongs to the centred header. */
 .alone {
   text-align: center;
-}
-
-/* The same frame as the bank card, for steps that belong to no bank yet. */
-.card {
-  padding: var(--space-4);
-  border: var(--border-thin) solid var(--color-line);
-  border-radius: var(--radius-lg);
 }
 
 .buttons {

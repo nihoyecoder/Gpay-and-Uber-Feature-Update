@@ -3,16 +3,18 @@ import {
   AlertBanner,
   Appear,
   BankCard,
+  Button,
   DetailList,
   DetailRow,
   MessageCard,
   ReceiptHeader,
   Screen,
+  Timeline,
+  TimelineStep,
   TopBar,
 } from '../components'
 import type { AppEvent } from './flow'
-import { Buttons, Steps } from './ScreenParts'
-import { payment } from './wording'
+import { payment, stepStates } from './wording'
 import type { PaymentWording } from './wording'
 import { cx } from '../components/shared/cx'
 import styles from './screens.module.css'
@@ -40,7 +42,22 @@ export function PaymentScreen({ content, onEvent, onBack }: PaymentScreenProps) 
           ]}
         />
       }
-      footer={buttons && <Buttons buttons={buttons} onEvent={onEvent} />}
+      footer={
+        buttons && (
+          <Appear id={buttons.map(({ label }) => label).join()}>
+            <div className={styles.buttons}>
+              {buttons.map(({ label, event }, index) => (
+                <Button
+                  key={event}
+                  variant={index === 0 ? 'filled' : 'outlined'}
+                  label={label}
+                  onClick={() => onEvent(event)}
+                />
+              ))}
+            </div>
+          </Appear>
+        )
+      }
     >
       <ReceiptHeader
         title={payment.title}
@@ -89,7 +106,13 @@ export function PaymentScreen({ content, onEvent, onBack }: PaymentScreenProps) 
             ),
           }}
         >
-          {steps && <Steps label={payment.timeline} steps={steps} />}
+          {steps && (
+            <Timeline label={payment.timeline}>
+              {steps.map((step) => (
+                <TimelineStep key={step.title} {...step} stateLabel={stepStates[step.state]} />
+              ))}
+            </Timeline>
+          )}
         </BankCard>
       </div>
     </Screen>

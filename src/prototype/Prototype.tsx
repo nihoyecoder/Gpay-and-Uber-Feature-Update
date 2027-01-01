@@ -3,22 +3,11 @@ import { MdFastForward, MdReplay } from 'react-icons/md'
 import { AmountSum, BottomSheet, Button, PhoneFrame } from '../components'
 import { cx } from '../components/shared/cx'
 import { Controls } from './Controls'
-import { hasWeakSignal } from './flow'
 import type { AppEvent } from './flow'
 import { useFitInside, useFlow, useIsRealPhone } from './hooks'
 import { HomeScreen } from './HomeScreen'
 import { PaymentScreen } from './PaymentScreen'
-import { ScanScreen } from './ScanScreen'
-import {
-  controls,
-  homeScenes,
-  isHomeScene,
-  isScanScene,
-  paymentScenes,
-  payTwice,
-  scanScenes,
-  sceneText,
-} from './wording'
+import { controls, homeScenes, isHomeScene, paymentScenes, payTwice, sceneText } from './wording'
 import styles from './Prototype.module.css'
 
 export function Prototype() {
@@ -70,7 +59,6 @@ export function Prototype() {
           <div className={styles.phone} style={realPhone ? undefined : { scale }}>
             <PhoneFrame
               time={clock}
-              signal={hasWeakSignal(state) ? 'weak' : 'strong'}
               tag={controls.tag}
               background={onHome ? 'tint' : 'plain'}
               onTagClick={realPhone ? () => dialogRef.current?.showModal() : undefined}
@@ -85,10 +73,6 @@ export function Prototype() {
                     onEvent={sendEvent}
                     footer={phoneFooter}
                   />
-                </div>
-              ) : isScanScene(scene) ? (
-                <div key="scan" className={styles.screen}>
-                  <ScanScreen content={scanScenes[scene].content} onEvent={sendEvent} />
                 </div>
               ) : (
                 <div key="payment" className={styles.screen}>

@@ -46,21 +46,6 @@
   border-top: var(--border-thin) solid var(--color-line);
 }
 
-/* Two short answers share a row, so the panel still fits a small laptop. */
-.sideBySide {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(max-content, 1fr));
-}
-
-.sideBySide .answer {
-  padding-inline-end: var(--space-2);
-}
-
-.sideBySide .answer + .answer {
-  border-top: none;
-  border-left: var(--border-thin) solid var(--color-line);
-}
-
 .answer:has(input:checked) {
   font: var(--text-body-strong);
 }

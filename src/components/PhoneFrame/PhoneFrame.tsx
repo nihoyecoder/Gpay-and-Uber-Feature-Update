@@ -2,7 +2,6 @@ import { useCallback, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { MdTune } from 'react-icons/md'
 import { StatusBar } from '../StatusBar/StatusBar'
-import type { StatusBarProps } from '../StatusBar/StatusBar'
 import { cx } from '../shared/cx'
 import { PhoneBody } from './PhoneBody'
 import { PhoneContext } from './PhoneContext'
@@ -11,8 +10,6 @@ import styles from './PhoneFrame.module.css'
 export interface PhoneFrameProps {
   /** Time in the status bar, for example "6:42". */
   time: string
-  /** Signal in the status bar. */
-  signal?: StatusBarProps['signal']
   /** Small tag that marks this as a concept. It is always shown. */
   tag?: string
   /** Turns the tag into a button with an icon. */
@@ -26,7 +23,6 @@ export interface PhoneFrameProps {
 /** An iPhone 18 Pro. On a real phone the frame goes away and the app fills the screen. */
 export function PhoneFrame({
   time,
-  signal,
   tag = 'Concept demo',
   onTagClick,
   background = 'plain',
@@ -48,7 +44,7 @@ export function PhoneFrame({
         <PhoneBody />
         <div className={cx(styles.screen, styles[background])}>
           <div className={styles.status}>
-            <StatusBar time={time} signal={signal} />
+            <StatusBar time={time} />
           </div>
           <div ref={contentRef} className={styles.content}>
             {children}

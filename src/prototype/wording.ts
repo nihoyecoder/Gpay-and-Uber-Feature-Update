@@ -2,15 +2,7 @@
  * Every word in the prototype. Amounts, dates and times are worked out from the
  * story facts below, so they always match. Change a fact and all scenes follow.
  */
-import type {
-  AppEvent,
-  BankAnswer,
-  HomeScene,
-  PaymentScene,
-  ScanProblem,
-  ScanScene,
-  Scene,
-} from './flow'
+import type { AppEvent, BankAnswer, HomeScene, PaymentScene, Scene } from './flow'
 
 /* ---------- Story facts ---------- */
 
@@ -21,7 +13,6 @@ const BANK = 'Bank\u00a0••••2020'
 const BANK_SPOKEN = 'Bank account ending 2020'
 
 /** Months count from 0, so 11 is December. */
-const scannedOn = new Date(2026, 11, 28, 18, 41)
 const paidOn = new Date(2026, 11, 28, 18, 42)
 const askedAgain = new Date(2026, 11, 28, 18, 43)
 const secondTry = new Date(2026, 11, 28, 18, 44)
@@ -58,38 +49,18 @@ export interface StepWording {
   meta: string
 }
 
-export interface MessageWording {
-  tone: 'success' | 'warning'
-  title: string
-  body: string
-}
-
-export interface ButtonWording {
-  label: string
-  event: AppEvent
-}
-
-export interface ScanWording {
-  title: string
-  body: string
-  message?: MessageWording
-  steps?: StepWording[]
-  /** Most important first. The first one is blue. */
-  buttons?: ButtonWording[]
-}
-
 export interface PaymentWording {
   status?: { tone: 'neutral' | 'success' | 'warning' | 'error'; label: string }
   dateTime?: string
   alert?: { title: string; body: string }
   /** The only block with a coloured background. */
-  message?: MessageWording
+  message?: { tone: 'success' | 'warning'; title: string; body: string }
   /** Plain text: the reason, or what is going on. */
   note?: string
   steps?: StepWording[]
   transactionId?: string
   /** Most important first. The first one is blue. */
-  buttons?: ButtonWording[]
+  buttons?: Array<{ label: string; event: AppEvent }>
 }
 
 export interface HomeWording {
@@ -176,68 +147,12 @@ const paidReceipt = (sentAt: Date, confirmedAt: Date, id: string): PaymentWordin
   buttons: [{ label: 'Done', event: 'done' }],
 })
 
-/* ---------- Right after the scan ---------- */
-
-export const scan = { timeline: 'What is working' }
-
-const nothingLeft: MessageWording = {
-  tone: 'success',
-  title: 'No money has left your bank',
-  body: "It's safe to try again, or pay in cash.",
-}
-const scanWorked: StepWording = { state: 'done', title: 'QR scanned', meta: 'Your scan worked' }
-const tryOrCash: ButtonWording[] = [
-  { label: 'Try again', event: 'try-again' },
-  { label: 'Pay in cash', event: 'pay-in-cash' },
-]
-
-export const scanScenes: Record<ScanScene, SceneText & { content: ScanWording }> = {
-  'finding-shop': {
-    name: 'Finding the shop',
-    hint: "Ria just scanned the shop's QR. Nothing to tap yet.",
-    clock: clock(scannedOn),
-    content: { title: 'Finding the shop', body: 'Your scan worked.' },
-  },
-  'scan-stuck': {
-    name: "UPI isn't answering",
-    hint: 'Tap "Try again", or "Pay in cash".',
-    clock: clock(scannedOn),
-    content: {
-      title: "UPI isn't answering",
-      body: "It's not your phone. No need to move around or scan again.",
-      message: nothingLeft,
-      steps: [
-        scanWorked,
-        { state: 'done', title: 'Internet connected', meta: 'Your connection is fine' },
-        { state: 'waiting', title: 'Waiting for UPI', meta: 'No answer yet' },
-      ],
-      buttons: tryOrCash,
-    },
-  },
-  'weak-internet': {
-    name: 'Your internet is weak',
-    hint: 'She moves closer to the door. Tap "Try again", or "Pay in cash".',
-    clock: clock(scannedOn),
-    content: {
-      title: 'Your internet is weak',
-      body: 'Move closer to the door, then try again. No need to scan again.',
-      message: nothingLeft,
-      steps: [
-        scanWorked,
-        { state: 'waiting', title: 'Waiting for internet', meta: 'The signal is weak here' },
-        { state: 'upcoming', title: 'Find the shop', meta: 'Needs internet' },
-      ],
-      buttons: tryOrCash,
-    },
-  },
-}
-
 /* ---------- Payment scenes ---------- */
 
 export const paymentScenes: Record<PaymentScene, SceneText & { content: PaymentWording }> = {
   'qr-scanned': {
     name: `Pay ${SHOP}`,
-    hint: `The shop opened. Tap "Pay ${price}".`,
+    hint: `Ria just scanned the shop's QR. Tap "Pay ${price}".`,
     clock: clock(paidOn),
     content: {
       alert: {
@@ -458,25 +373,14 @@ export const homeScenes: Record<HomeScene, SceneText & { content: HomeWording }>
     clock: clock(backHome),
     content: { next: 'start-again' },
   },
-  'home-cash': {
-    name: 'Home, no money taken',
-    hint: 'She used cash, so there is no refund to wait for. Start again.',
-    clock: clock(paidOn),
-    content: { next: 'start-again' },
-  },
 }
 
 export function isHomeScene(scene: Scene): scene is HomeScene {
   return Object.hasOwn(homeScenes, scene)
 }
 
-export function isScanScene(scene: Scene): scene is ScanScene {
-  return Object.hasOwn(scanScenes, scene)
-}
-
 export function sceneText(scene: Scene): SceneText {
-  if (isHomeScene(scene)) return homeScenes[scene]
-  return isScanScene(scene) ? scanScenes[scene] : paymentScenes[scene]
+  return isHomeScene(scene) ? homeScenes[scene] : paymentScenes[scene]
 }
 
 /* ---------- Words that stay the same on every payment ---------- */
@@ -550,11 +454,6 @@ export const home = {
 export const controls = {
   title: 'Payments concept demo',
   panel: 'Demo controls',
-  scanQuestion: 'Why is the scan stuck?',
-  problems: {
-    'upi-down': 'UPI is down',
-    'weak-internet': 'Weak internet',
-  } satisfies Record<ScanProblem, string>,
   question: 'What does the bank say?',
   answers: {
     'money-taken': 'Money was taken',

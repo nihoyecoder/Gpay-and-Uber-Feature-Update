@@ -25,11 +25,6 @@ async function tabTo(page: Page, name: RegExp) {
 test('the main flow works with only a keyboard', async ({ page }) => {
   const errors = watchForErrors(page)
   await open(page)
-  await page.clock.runFor(3000)
-  await expectScene(page, 'scan-stuck')
-  await tabTo(page, /^Try again$/)
-  await page.keyboard.press('Enter')
-  await expectScene(page, 'qr-scanned')
   await tabTo(page, /^Pay ₹480$/)
   await page.keyboard.press('Enter')
   await expectScene(page, 'sending')
@@ -76,7 +71,7 @@ test('the main flow works with only a keyboard', async ({ page }) => {
   await expectScene(page, 'the-end')
   await tabTo(page, /^Start again$/)
   await page.keyboard.press('Enter')
-  await expectScene(page, 'finding-shop')
+  await expectScene(page, 'qr-scanned')
   expect(errors).toEqual([])
 })
 
@@ -93,16 +88,7 @@ test('arrow keys change what the bank says', async ({ page }) => {
 test('Back walks to the start from a linked scene', async ({ page }) => {
   await open(page, 'money-back')
   const back = page.getByRole('complementary').getByRole('button', { name: 'Back' })
-  const earlier = [
-    'notification',
-    'home-waiting',
-    'money-taken',
-    'not-confirmed',
-    'qr-scanned',
-    'scan-stuck',
-    'finding-shop',
-  ] as const
-  for (const scene of earlier) {
+  for (const scene of ['notification', 'home-waiting', 'money-taken', 'not-confirmed', 'qr-scanned'] as const) {
     await back.click()
     await expectScene(page, scene)
   }
@@ -111,8 +97,6 @@ test('Back walks to the start from a linked scene', async ({ page }) => {
 
 test('the waits really pass on their own', async ({ page }) => {
   await page.goto('/')
-  await expect(page).toHaveURL(/scene=scan-stuck/, { timeout: 5000 })
-  await tap(page, 'Try again')
   await tap(page, 'Pay ₹480')
   await expect(page).toHaveURL(/scene=not-confirmed/, { timeout: 4000 })
   await expect(page).toHaveURL(/scene=money-taken/, { timeout: 8000 })
@@ -150,8 +134,6 @@ test.describe('on a real phone', () => {
     await panel.getByRole('button', { name: 'Close' }).click()
     await expect(panel).toBeHidden()
 
-    await page.clock.runFor(3000)
-    await tap(page, 'Try again')
     await tap(page, 'Pay ₹480')
     await page.clock.runFor(2000)
     await expectScene(page, 'not-confirmed')
@@ -161,7 +143,7 @@ test.describe('on a real phone', () => {
     await page.getByRole('button', { name: /^Your ₹480 is back/ }).click()
     await tap(page, 'Done')
     await tap(page, 'Start again')
-    await expectScene(page, 'finding-shop')
+    await expectScene(page, 'qr-scanned')
 
     await tap(page, 'Concept demo')
     await panel.getByRole('button', { name: 'Skip ahead: 3 Jan' }).click()

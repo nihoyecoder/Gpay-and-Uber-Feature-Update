@@ -24,7 +24,6 @@ import {
   DetailRow,
   Divider,
   IconButton,
-  IconHeader,
   MessageCard,
   Notification,
   PersonItem,
@@ -384,16 +383,6 @@ export function Preview() {
         <section id="receipt" className={styles.section}>
           <h2>Receipt</h2>
 
-          <Specimen name="IconHeader" note="For a screen that has no payment to show yet." wide>
-            <State name="Default">
-              <IconHeader
-                icon={MdQrCodeScanner}
-                title="UPI isn't answering"
-                body="It's not your phone. No need to move around or scan again."
-              />
-            </State>
-          </Specimen>
-
           <Specimen name="ReceiptHeader" wide>
             <State name="Before paying">
               <ReceiptHeader
@@ -657,9 +646,6 @@ export function Preview() {
           <Specimen name="StatusBar" wide>
             <State name="Default">
               <StatusBar time="11:32" />
-            </State>
-            <State name="Weak signal">
-              <StatusBar time="11:32" signal="weak" />
             </State>
           </Specimen>
 

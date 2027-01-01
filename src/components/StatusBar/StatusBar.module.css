@@ -26,19 +26,6 @@
   height: var(--size-icon-md);
 }
 
-/* One bar, with the missing bars faded behind it. */
-.weak {
-  display: grid;
-}
-
-.weak svg {
-  grid-area: 1 / 1;
-}
-
-.missing {
-  color: var(--color-line-strong);
-}
-
 /* The icon set only has an upright battery. */
 .battery {
   transform: rotate(90deg);

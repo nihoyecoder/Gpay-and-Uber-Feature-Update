@@ -21,8 +21,6 @@ The token list, component list and measurements are in `DESIGN_SYSTEM.md`.
 - `src/prototype/wording.ts` has every word. Amounts, dates and times come from the
   story facts at the top, so change them only there.
 - Never say "Paid" for a UPI payment until the bank confirms it.
-- No silent loading. After about 3 seconds, say what is wrong, whether money has
-  left, and what to do next.
 - Only the money message has a coloured background. Nothing people read is under 14 px.
 - Movement takes 200 to 300 ms and only shows what changed.
 

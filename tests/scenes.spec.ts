@@ -18,7 +18,7 @@ const allowed = {
 /** A UPI payment is called "Paid" only here, after the bank confirmed it. */
 const paidScenes = ['paid', 'paid-second-try', 'paid-again']
 /** These move on by themselves. Every other scene needs something to tap. */
-const waitingScenes = ['finding-shop', 'sending', 'not-confirmed', 'sending-again', 'trying-again']
+const waitingScenes = ['sending', 'not-confirmed', 'sending-again', 'trying-again']
 
 for (const size of sizes) {
   const onPhone = size.width <= 480
@@ -101,7 +101,7 @@ for (const size of sizes) {
         })
         if (waitingScenes.includes(scene)) {
           await expect(main).toHaveCount(0)
-        } else if (['the-end', 'home-paid', 'home-cash'].includes(scene)) {
+        } else if (scene === 'the-end' || scene === 'home-paid') {
           await expect(page.getByRole('button', { name: 'Start again' })).toBeInViewport({ ratio: 0.99 })
         } else {
           expect(await actions.count()).toBeGreaterThan(0)
@@ -124,5 +124,5 @@ for (const size of sizes) {
 
 test('an unknown scene opens the first one', async ({ page }) => {
   await page.goto('/?scene=nonsense')
-  await expectScene(page, 'finding-shop')
+  await expectScene(page, 'qr-scanned')
 })

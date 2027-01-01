@@ -15,7 +15,6 @@ export { PersonItem } from './PersonItem/PersonItem'
 export { Notification } from './Notification/Notification'
 
 /* Receipt */
-export { IconHeader } from './IconHeader/IconHeader'
 export { ReceiptHeader } from './ReceiptHeader/ReceiptHeader'
 export { MessageCard } from './MessageCard/MessageCard'
 export { BankCard } from './BankCard/BankCard'
